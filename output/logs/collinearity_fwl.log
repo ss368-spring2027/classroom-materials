@@ -1,0 +1,267 @@
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  collinearity_fwl
+       log:  C:\Users\michael.baker\Documents\ss368\ss368-fall2026\classroom-materials/output/logs/collinearity_fwl.log
+  log type:  text
+ opened on:  17 Sep 2026, 08:18:44
+
+. 
+. *----------------------------------
+. * PERFECT COLLINEARITY
+. *----------------------------------
+. * goal: see how Stata deals with instances of perfect collinearity 
+. 
+. use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_datasets/WAGE1.DTA", clear
+
+. 
+. * create a male indicator, a female indicator is already in the data
+. gen male = !female 
+
+. /* equivalent code 
+> gen male = female!=1
+> 
+> OR 
+> 
+> gen male = 0 
+> replace male = 1 if female==0 
+> */
+. 
+. reg lwage educ female
+
+      Source |       SS           df       MS      Number of obs   =       526
+-------------+----------------------------------   F(2, 523)       =    112.19
+       Model |  44.5315181         2  22.2657591   Prob > F        =    0.0000
+    Residual |  103.798233       523  .198466985   R-squared       =    0.3002
+-------------+----------------------------------   Adj R-squared   =    0.2975
+       Total |  148.329751       525   .28253286   Root MSE        =     .4455
+
+------------------------------------------------------------------------------
+       lwage | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        educ |   .0772033   .0070472    10.96   0.000     .0633591    .0910475
+      female |  -.3608654   .0390245    -9.25   0.000    -.4375294   -.2842015
+       _cons |   .8262694   .0940541     8.79   0.000     .6414991     1.01104
+------------------------------------------------------------------------------
+
+. 
+. * if we try to add both male and female to the regression, Stata will drop one of them due to perfect collinearity
+. reg lwage educ female male
+note: male omitted because of collinearity.
+
+      Source |       SS           df       MS      Number of obs   =       526
+-------------+----------------------------------   F(2, 523)       =    112.19
+       Model |  44.5315181         2  22.2657591   Prob > F        =    0.0000
+    Residual |  103.798233       523  .198466985   R-squared       =    0.3002
+-------------+----------------------------------   Adj R-squared   =    0.2975
+       Total |  148.329751       525   .28253286   Root MSE        =     .4455
+
+------------------------------------------------------------------------------
+       lwage | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        educ |   .0772033   .0070472    10.96   0.000     .0633591    .0910475
+      female |  -.3608654   .0390245    -9.25   0.000    -.4375294   -.2842015
+        male |          0  (omitted)
+       _cons |   .8262694   .0940541     8.79   0.000     .6414991     1.01104
+------------------------------------------------------------------------------
+
+. 
+. * create a linear transformation of experience 
+. gen exper2 = 10*exper + 500
+
+. 
+. reg lwage exper
+
+      Source |       SS           df       MS      Number of obs   =       526
+-------------+----------------------------------   F(1, 524)       =      6.58
+       Model |  1.83986977         1  1.83986977   Prob > F        =    0.0106
+    Residual |  146.489882       524  .279560843   R-squared       =    0.0124
+-------------+----------------------------------   Adj R-squared   =    0.0105
+       Total |  148.329751       525   .28253286   Root MSE        =    .52874
+
+------------------------------------------------------------------------------
+       lwage | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       exper |   .0043618   .0017002     2.57   0.011     .0010217    .0077019
+       _cons |   1.549043   .0369947    41.87   0.000     1.476367     1.62172
+------------------------------------------------------------------------------
+
+. 
+. * when we include experience and a linear transformation of experience, one is dropped due to perfect collinearity
+. reg lwage exper exper2
+note: exper omitted because of collinearity.
+
+      Source |       SS           df       MS      Number of obs   =       526
+-------------+----------------------------------   F(1, 524)       =      6.58
+       Model |  1.83986977         1  1.83986977   Prob > F        =    0.0106
+    Residual |  146.489882       524  .279560843   R-squared       =    0.0124
+-------------+----------------------------------   Adj R-squared   =    0.0105
+       Total |  148.329751       525   .28253286   Root MSE        =    .52874
+
+------------------------------------------------------------------------------
+       lwage | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       exper |          0  (omitted)
+      exper2 |   .0004362     .00017     2.57   0.011     .0001022    .0007702
+       _cons |   1.330954   .1162538    11.45   0.000     1.102573    1.559335
+------------------------------------------------------------------------------
+
+. 
+. * create a quadratic experience term 
+. gen exper_sq = exper^2
+
+. 
+. * the quadratic transform does not have the issue of perfect collinearity 
+. reg lwage exper exper_sq
+
+      Source |       SS           df       MS      Number of obs   =       526
+-------------+----------------------------------   F(2, 523)       =     30.35
+       Model |  15.4263721         2  7.71318605   Prob > F        =    0.0000
+    Residual |  132.903379       523   .25411736   R-squared       =    0.1040
+-------------+----------------------------------   Adj R-squared   =    0.1006
+       Total |  148.329751       525   .28253286   Root MSE        =     .5041
+
+------------------------------------------------------------------------------
+       lwage | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       exper |   .0455341   .0058595     7.77   0.000     .0340231    .0570451
+    exper_sq |  -.0009439   .0001291    -7.31   0.000    -.0011975   -.0006903
+       _cons |   1.295291   .0494812    26.18   0.000     1.198085    1.392497
+------------------------------------------------------------------------------
+
+. 
+. * code note: rather than generate a new variable for experience squared, we could just type: 
+. reg lwage c.exper##c.exper
+
+      Source |       SS           df       MS      Number of obs   =       526
+-------------+----------------------------------   F(2, 523)       =     30.35
+       Model |  15.4263721         2  7.71318605   Prob > F        =    0.0000
+    Residual |  132.903379       523   .25411736   R-squared       =    0.1040
+-------------+----------------------------------   Adj R-squared   =    0.1006
+       Total |  148.329751       525   .28253286   Root MSE        =     .5041
+
+---------------------------------------------------------------------------------
+          lwage | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+----------------+----------------------------------------------------------------
+          exper |   .0455341   .0058595     7.77   0.000     .0340231    .0570451
+                |
+c.exper#c.exper |  -.0009439   .0001291    -7.31   0.000    -.0011975   -.0006903
+                |
+          _cons |   1.295291   .0494812    26.18   0.000     1.198085    1.392497
+---------------------------------------------------------------------------------
+
+. 
+. /* addtl code notes 
+> - the ## tells Stata to include experience and experience squared. Alternatively, we could type: 
+> reg lwage exper c.exper#c.exper
+> 
+> - the c. notation tells Stata that exper is a continuous variable. if instead you are working with indicator variables, you use the notation i. For examp
+> le, we haven't worked with indicators yet, but I include an interaction between experience and sex by estimating the following
+> reg lwage exper i.female#c.exper
+> */
+. 
+. * bottom line: if Stata is dropping variables for collinearity, you should pause and consider why that is. Select the variables you want included and pro
+> perly specify the model. 
+. 
+. *----------------------------------
+. * FWL DEMO
+. *----------------------------------
+. * goal: see the frisch-waugh-lovell theorem in action
+. 
+. use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_datasets/WAGE1.DTA", clear
+
+. 
+. * suppose we are interested in understanding the effect of education on the wage, holding experience and job tenure constant 
+. 
+. reg lwage educ exper tenure
+
+      Source |       SS           df       MS      Number of obs   =       526
+-------------+----------------------------------   F(3, 522)       =     80.39
+       Model |  46.8741776         3  15.6247259   Prob > F        =    0.0000
+    Residual |  101.455574       522  .194359337   R-squared       =    0.3160
+-------------+----------------------------------   Adj R-squared   =    0.3121
+       Total |  148.329751       525   .28253286   Root MSE        =    .44086
+
+------------------------------------------------------------------------------
+       lwage | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        educ |    .092029   .0073299    12.56   0.000     .0776292    .1064288
+       exper |   .0041211   .0017233     2.39   0.017     .0007357    .0075065
+      tenure |   .0220672   .0030936     7.13   0.000     .0159897    .0281448
+       _cons |   .2843595   .1041904     2.73   0.007     .0796756    .4890435
+------------------------------------------------------------------------------
+
+. * capture degrees of freedom (dof) to correclty calculate standard errors below 
+. *** dof = N (no. of obs) - k (no. of regressors) - 1 (accounts for intercept parameter)
+. local dof = `e(N)' - 3 - 1 
+
+. 
+. * the FWL theorem says we can obtain the estimate of the coefficient on education in a three-step process
+. 
+. *** (1) regress educ on the other controls and save the residuals 
+. reg educ exper tenure
+
+      Source |       SS           df       MS      Number of obs   =       526
+-------------+----------------------------------   F(2, 523)       =     29.49
+       Model |  407.946311         2  203.973156   Prob > F        =    0.0000
+    Residual |  3617.48335       523  6.91679416   R-squared       =    0.1013
+-------------+----------------------------------   Adj R-squared   =    0.0979
+       Total |  4025.42966       525  7.66748506   Root MSE        =      2.63
+
+------------------------------------------------------------------------------
+        educ | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       exper |  -.0737851   .0097609    -7.56   0.000    -.0929604   -.0546098
+      tenure |   .0476795   .0183371     2.60   0.010      .011656    .0837031
+       _cons |   13.57496   .1843245    73.65   0.000     13.21286    13.93707
+------------------------------------------------------------------------------
+
+. predict educ_r, resid 
+
+. 
+. *** (2) regress log(wage) on the other controls and save the residuals 
+. reg lwage exper tenure
+
+      Source |       SS           df       MS      Number of obs   =       526
+-------------+----------------------------------   F(2, 523)       =     32.14
+       Model |  16.2365003         2  8.11825015   Prob > F        =    0.0000
+    Residual |  132.093251       523  .252568358   R-squared       =    0.1095
+-------------+----------------------------------   Adj R-squared   =    0.1061
+       Total |  148.329751       525   .28253286   Root MSE        =    .50256
+
+------------------------------------------------------------------------------
+       lwage | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       exper |  -.0026693   .0018652    -1.43   0.153    -.0063335    .0009949
+      tenure |   .0264551    .003504     7.55   0.000     .0195714    .0333388
+       _cons |    1.53365   .0352225    43.54   0.000     1.464455    1.602845
+------------------------------------------------------------------------------
+
+. predict lwage_r, resid 
+
+. 
+. *** (3) regress the residualized log(wage) on the residuals from the first step regression 
+. *** note: to get the correct se's we have to use the degrees of freedom from the initial/long regression (N-k-1)
+. reg lwage_r educ_r, dof(`dof')
+
+      Source |       SS           df       MS      Number of obs   =       526
+-------------+----------------------------------   F(1, 522)       =    157.63
+       Model |  30.6376772         1  30.6376772   Prob > F        =    0.0000
+    Residual |  101.455574       522  .194359336   R-squared       =    0.2319
+-------------+----------------------------------   Adj R-squared   =    0.2275
+       Total |  132.093251       525  .251606192   Root MSE        =    .44086
+
+------------------------------------------------------------------------------
+     lwage_r | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      educ_r |    .092029   .0073299    12.56   0.000     .0776292    .1064288
+       _cons |  -6.25e-10   .0192225    -0.00   1.000     -.037763     .037763
+------------------------------------------------------------------------------
+
+. 
+. * note: we used homoskedastic se's throughout as it makes the se calculations easier.
+. 
+. log close collinearity_fwl 
+      name:  collinearity_fwl
+       log:  C:\Users\michael.baker\Documents\ss368\ss368-fall2026\classroom-materials/output/logs/collinearity_fwl.log
+  log type:  text
+ closed on:  17 Sep 2026, 08:18:46
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
