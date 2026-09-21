@@ -1,0 +1,364 @@
+-------------------------------------------------------------------------------------------------
+      name:  f_distribution_ftest
+       log:  C:\Users\michael.baker\Documents\ss368\ss368-fall2026\classroom-materials/output/log
+> s/f_distribution_ftest.log
+  log type:  text
+ opened on:  21 Sep 2026, 12:36:25
+
+. 
+. *----------------------------------
+. * F-DISTRIBUTION
+. *----------------------------------
+. /*
+> F() is the cdf 
+> Fden() is the pdf 
+> 
+> */
+. 
+. clear
+
+. set obs 1000
+Number of observations (_N) was 0, now 1,000.
+
+. generate x = (_n - 500)/50
+
+. 
+. * generate F- density 
+. gen Fcdf = F(5,500,x)
+
+. gen F = Fden(5,500,x)
+
+. 
+. drop if !inrange(x,0,5)
+(749 observations deleted)
+
+. 
+. * CDF
+. 
+.  * graph setup
+. local xmax = 5
+
+. local xmin = 0
+
+. local xskip = 1
+
+. local xmskip = `xskip'/2
+
+. 
+. qui mylabels `xmin'(`xskip')`xmax', myscale(@) local(xlabels) 
+
+. qui mylabels `xmin'(`xmskip')`xmax', myscale(@) local(xmlabels) 
+
+. 
+. local ymax = 1
+
+. local ymin = 0
+
+. local yskip = 0.1
+
+. local ymskip = `yskip'/2
+
+. qui mylabels `ymin'(`yskip')`ymax', myscale(@) local(ylabels)
+
+. qui mylabels `ymin'(`ymskip')`ymax', myscale(@) local(ymlabels) 
+
+.                 
+. #delimit ;
+delimiter now ;
+. twoway 
+> line Fcdf x, lcolor(blue) ||,
+> xtitle("")
+> xlabels(`xlabels')
+> xmtick(`xmlabels')
+> ytitle("P(F {&le} f)")
+> ylabels(`ylabels',angle(0) glcolor(dimgray) glpattern(dash))
+> ymtick(`ymlabels')
+> legend(off) 
+> graphregion(color(white));
+
+. graph export "./output/F_cdf.svg", width(1600) fontface("Times New Roman") replace;
+file ./output/F_cdf.svg saved as SVG format
+
+. #delimit cr 
+delimiter now cr
+. 
+. * PDF
+. 
+. * graph setup
+. local ymax = 0.8
+
+. local ymin = 0
+
+. local yskip = 0.1
+
+. local ymskip = `yskip'/2
+
+. qui mylabels `ymin'(`yskip')`ymax', myscale(@) local(ylabels)
+
+. qui mylabels `ymin'(`ymskip')`ymax', myscale(@) local(ymlabels) 
+
+.                 
+. #delimit ;
+delimiter now ;
+. twoway 
+> line F x, lcolor(blue) ||,
+> xtitle("")
+> xlabels(`xlabels')
+> xmtick(`xmlabels')
+> ytitle("Density")
+> ylabels(`ylabels',angle(0) glcolor(dimgray) glpattern(dash))
+> ymtick(`ymlabels')
+> legend(off) 
+> graphregion(color(white));
+
+. graph export "./output/F_pdf.svg", width(1600) fontface("Times New Roman") replace;
+file ./output/F_pdf.svg saved as SVG format
+
+. #delimit cr 
+delimiter now cr
+. 
+. *----------------------------------
+. * F-TEST MULTIPLE LINEAR HYPOTHESES
+. *----------------------------------
+. 
+. * EXAMPLE 1
+. use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_dataset
+> s/MLB1.DTA", clear
+
+. 
+. *** MANUAL CALCULATION
+. * unrestricted model 
+. reg lsalary years gamesyr bavg hrunsyr rbisyr 
+
+      Source |       SS           df       MS      Number of obs   =       353
+-------------+----------------------------------   F(5, 347)       =    117.06
+       Model |  308.989208         5  61.7978416   Prob > F        =    0.0000
+    Residual |  183.186327       347  .527914487   R-squared       =    0.6278
+-------------+----------------------------------   Adj R-squared   =    0.6224
+       Total |  492.175535       352  1.39822595   Root MSE        =    .72658
+
+------------------------------------------------------------------------------
+     lsalary | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       years |   .0688626   .0121145     5.68   0.000     .0450355    .0926898
+     gamesyr |   .0125521   .0026468     4.74   0.000     .0073464    .0177578
+        bavg |   .0009786   .0011035     0.89   0.376    -.0011918     .003149
+     hrunsyr |   .0144295    .016057     0.90   0.369    -.0171518    .0460107
+      rbisyr |   .0107657    .007175     1.50   0.134    -.0033462    .0248776
+       _cons |   11.19242   .2888229    38.75   0.000     10.62435    11.76048
+------------------------------------------------------------------------------
+
+. 
+. local ssr_ur = `e(rss)'
+
+. local df_ur = `e(df_r)'
+
+. 
+. * restricted model 
+. reg lsalary years gamesyr
+
+      Source |       SS           df       MS      Number of obs   =       353
+-------------+----------------------------------   F(2, 350)       =    259.32
+       Model |  293.864058         2  146.932029   Prob > F        =    0.0000
+    Residual |  198.311477       350  .566604221   R-squared       =    0.5971
+-------------+----------------------------------   Adj R-squared   =    0.5948
+       Total |  492.175535       352  1.39822595   Root MSE        =    .75273
+
+------------------------------------------------------------------------------
+     lsalary | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       years |    .071318    .012505     5.70   0.000     .0467236    .0959124
+     gamesyr |   .0201745   .0013429    15.02   0.000     .0175334    .0228156
+       _cons |    11.2238    .108312   103.62   0.000     11.01078    11.43683
+------------------------------------------------------------------------------
+
+. local ssr_r = `e(rss)'
+
+. local df_r = `e(df_r)'
+
+. 
+. local q = `df_r'-`df_ur'
+
+. 
+. local f = ((`ssr_r' - `ssr_ur')/`q')/(`ssr_ur'/`df_ur')
+
+. local p = (1-F(`q',`df_ur',`f'))
+
+. 
+. di "F-statistic: `f'"
+F-statistic: 9.550252713970835
+
+. di "p-value: `p'"
+p-value: 4.47371298540e-06
+
+. 
+. *** USING STATA BUILT-IN FUNCTION: test 
+. reg lsalary years gamesyr bavg hrunsyr rbisyr 
+
+      Source |       SS           df       MS      Number of obs   =       353
+-------------+----------------------------------   F(5, 347)       =    117.06
+       Model |  308.989208         5  61.7978416   Prob > F        =    0.0000
+    Residual |  183.186327       347  .527914487   R-squared       =    0.6278
+-------------+----------------------------------   Adj R-squared   =    0.6224
+       Total |  492.175535       352  1.39822595   Root MSE        =    .72658
+
+------------------------------------------------------------------------------
+     lsalary | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       years |   .0688626   .0121145     5.68   0.000     .0450355    .0926898
+     gamesyr |   .0125521   .0026468     4.74   0.000     .0073464    .0177578
+        bavg |   .0009786   .0011035     0.89   0.376    -.0011918     .003149
+     hrunsyr |   .0144295    .016057     0.90   0.369    -.0171518    .0460107
+      rbisyr |   .0107657    .007175     1.50   0.134    -.0033462    .0248776
+       _cons |   11.19242   .2888229    38.75   0.000     10.62435    11.76048
+------------------------------------------------------------------------------
+
+. test bavg hrunsyr rbisyr 
+
+ ( 1)  bavg = 0
+ ( 2)  hrunsyr = 0
+ ( 3)  rbisyr = 0
+
+       F(  3,   347) =    9.55
+            Prob > F =    0.0000
+
+. di "p-value: `r(p)'"
+p-value: 4.47371298544e-06
+
+. 
+. * EXAMPLE 2
+. use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_dataset
+> s/WAGE2.DTA", clear
+
+. 
+. * there are some missing values - need to ensure the same sample between regressions
+. foreach var in lwage educ IQ exper tenure age married black sibs brthord meduc {
+  2.         qui drop if missing(`var')
+  3. }
+
+. 
+. *** MANUAL CALCULATION
+. 
+. * unrestricted model 
+. reg lwage educ IQ exper tenure age married black sibs brthord meduc
+
+      Source |       SS           df       MS      Number of obs   =       784
+-------------+----------------------------------   F(10, 773)      =     23.16
+       Model |  30.4818796        10  3.04818796   Prob > F        =    0.0000
+    Residual |  101.729108       773  .131602986   R-squared       =    0.2306
+-------------+----------------------------------   Adj R-squared   =    0.2206
+       Total |  132.210988       783  .168851836   Root MSE        =    .36277
+
+------------------------------------------------------------------------------
+       lwage | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        educ |    .050834   .0082339     6.17   0.000     .0346704    .0669975
+          IQ |   .0039349   .0011007     3.57   0.000     .0017742    .0060956
+       exper |   .0121506   .0041756     2.91   0.004     .0039539    .0203474
+      tenure |   .0080077   .0027202     2.94   0.003     .0026678    .0133476
+         age |   .0115461   .0051575     2.24   0.025     .0014217    .0216705
+     married |   .1811727   .0444218     4.08   0.000      .093971    .2683743
+       black |  -.1182276   .0465477    -2.54   0.011    -.2096025   -.0268526
+        sibs |   .0019555   .0075238     0.26   0.795    -.0128141    .0167251
+     brthord |  -.0072435   .0104844    -0.69   0.490    -.0278247    .0133377
+       meduc |   .0142696   .0050995     2.80   0.005      .004259    .0242802
+       _cons |   4.842185   .1911704    25.33   0.000      4.46691     5.21746
+------------------------------------------------------------------------------
+
+. 
+. local ssr_ur = `e(rss)'
+
+. local df_ur = `e(df_r)'
+
+. 
+. * are the fmaily controls important? 
+. *** restricted model - omit sibs brthord meduc
+. reg lwage educ IQ exper tenure age married black
+
+      Source |       SS           df       MS      Number of obs   =       784
+-------------+----------------------------------   F(7, 776)       =     31.47
+       Model |  29.2360953         7  4.17658504   Prob > F        =    0.0000
+    Residual |  102.974892       776  .132699604   R-squared       =    0.2211
+-------------+----------------------------------   Adj R-squared   =    0.2141
+       Total |  132.210988       783  .168851836   Root MSE        =    .36428
+
+------------------------------------------------------------------------------
+       lwage | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        educ |   .0562261   .0080376     7.00   0.000     .0404481    .0720041
+          IQ |   .0043376   .0010957     3.96   0.000     .0021866    .0064885
+       exper |   .0121018   .0041864     2.89   0.004     .0038838    .0203198
+      tenure |   .0079956   .0027301     2.93   0.004     .0026364    .0133549
+         age |   .0113269   .0051785     2.19   0.029     .0011614    .0214924
+     married |   .1820988   .0445731     4.09   0.000     .0946007    .2695969
+       black |   -.132717   .0454826    -2.92   0.004    -.2220005   -.0434335
+       _cons |   4.878347   .1838558    26.53   0.000     4.517433    5.239261
+------------------------------------------------------------------------------
+
+. 
+. local ssr_r = `e(rss)'
+
+. local df_r = `e(df_r)'
+
+. 
+. local q = `df_r'-`df_ur'
+
+. 
+. local f = ((`ssr_r' - `ssr_ur')/`q')/(`ssr_ur'/`df_ur')
+
+. local p = (1-F(`q',`df_ur',`f'))
+
+. 
+. di "F-statistic: `f'"
+F-statistic: 3.155410432037309
+
+. di "p-value: `p'"
+p-value: .0242550750388884
+
+. 
+. *** USING STATA BUILT-IN FUNCTION: test 
+. reg lwage educ IQ exper tenure age married black sibs brthord meduc
+
+      Source |       SS           df       MS      Number of obs   =       784
+-------------+----------------------------------   F(10, 773)      =     23.16
+       Model |  30.4818796        10  3.04818796   Prob > F        =    0.0000
+    Residual |  101.729108       773  .131602986   R-squared       =    0.2306
+-------------+----------------------------------   Adj R-squared   =    0.2206
+       Total |  132.210988       783  .168851836   Root MSE        =    .36277
+
+------------------------------------------------------------------------------
+       lwage | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        educ |    .050834   .0082339     6.17   0.000     .0346704    .0669975
+          IQ |   .0039349   .0011007     3.57   0.000     .0017742    .0060956
+       exper |   .0121506   .0041756     2.91   0.004     .0039539    .0203474
+      tenure |   .0080077   .0027202     2.94   0.003     .0026678    .0133476
+         age |   .0115461   .0051575     2.24   0.025     .0014217    .0216705
+     married |   .1811727   .0444218     4.08   0.000      .093971    .2683743
+       black |  -.1182276   .0465477    -2.54   0.011    -.2096025   -.0268526
+        sibs |   .0019555   .0075238     0.26   0.795    -.0128141    .0167251
+     brthord |  -.0072435   .0104844    -0.69   0.490    -.0278247    .0133377
+       meduc |   .0142696   .0050995     2.80   0.005      .004259    .0242802
+       _cons |   4.842185   .1911704    25.33   0.000      4.46691     5.21746
+------------------------------------------------------------------------------
+
+. test sibs brthord meduc
+
+ ( 1)  sibs = 0
+ ( 2)  brthord = 0
+ ( 3)  meduc = 0
+
+       F(  3,   773) =    3.16
+            Prob > F =    0.0243
+
+. di "p-value: `r(p)'"
+p-value: .0242550750388925
+
+. 
+. log close f_distribution_ftest 
+      name:  f_distribution_ftest
+       log:  C:\Users\michael.baker\Documents\ss368\ss368-fall2026\classroom-materials/output/log
+> s/f_distribution_ftest.log
+  log type:  text
+ closed on:  21 Sep 2026, 12:36:28
+-------------------------------------------------------------------------------------------------
