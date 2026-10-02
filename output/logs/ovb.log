@@ -1,0 +1,99 @@
+-------------------------------------------------------------------------------------------------
+      name:  ovb
+       log:  C:\Users\michael.baker\Documents\ss368\ss368-fall2026\classroom-materials/output/log
+> s/ovb.log
+  log type:  text
+ opened on:   2 Oct 2026, 09:40:44
+
+. 
+. *-------------------------------
+. * OVB DEMO
+. *-------------------------------
+. 
+. use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_dataset
+> s/WAGE1.DTA", clear
+
+. 
+. * calculate the magnitude of OVB from excluding experience 
+. 
+. *** long regression 
+. reg lwage educ exper, r 
+
+Linear regression                               Number of obs     =        526
+                                                F(2, 523)         =      74.64
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.2493
+                                                Root MSE          =     .46141
+
+------------------------------------------------------------------------------
+             |               Robust
+       lwage | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        educ |   .0979356   .0080959    12.10   0.000     .0820311    .1138401
+       exper |   .0103469   .0016053     6.45   0.000     .0071932    .0135007
+       _cons |   .2168544   .1145103     1.89   0.059    -.0081022     .441811
+------------------------------------------------------------------------------
+
+. local beta1_long = _b[educ]
+
+. local beta2_long = _b[exper]
+
+. 
+. *** auxiliary regression - experience on education
+. reg exper educ, r 
+
+Linear regression                               Number of obs     =        526
+                                                F(1, 524)         =      55.32
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0897
+                                                Root MSE          =     12.961
+
+------------------------------------------------------------------------------
+             |               Robust
+       exper | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        educ |  -1.468182   .1973956    -7.44   0.000    -1.855966   -1.080398
+       _cons |    35.4615   2.667815    13.29   0.000     30.22057    40.70243
+------------------------------------------------------------------------------
+
+. local alpha1 = _b[educ]
+
+. 
+. * OVB 
+. local ovb = `beta2_long'*`alpha1'
+
+. local beta1_short_pred = `beta1_long' + `ovb'
+
+. 
+. di "OVB: `ovb'"
+OVB: -.0151912059288205
+
+. di "Predicted beta1_short: `beta1_short_pred'"
+Predicted beta1_short: .0827443673830085
+
+. 
+. *** short regression with education only 
+. reg lwage educ, r
+
+Linear regression                               Number of obs     =        526
+                                                F(1, 524)         =     114.32
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.1858
+                                                Root MSE          =     .48008
+
+------------------------------------------------------------------------------
+             |               Robust
+       lwage | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        educ |   .0827444   .0077389    10.69   0.000     .0675413    .0979475
+       _cons |   .5837727   .0982339     5.94   0.000     .3907921    .7767533
+------------------------------------------------------------------------------
+
+. 
+. log close ovb 
+      name:  ovb
+       log:  C:\Users\michael.baker\Documents\ss368\ss368-fall2026\classroom-materials/output/log
+> s/ovb.log
+  log type:  text
+ closed on:   2 Oct 2026, 09:40:47
+-------------------------------------------------------------------------------------------------
