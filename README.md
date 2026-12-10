@@ -24,12 +24,11 @@ ss368-spring2027/classroom-materials
 
 ## 2. Technical Setup
 
-This section is a standalone reference for setting up your coding environment — Git, GitHub, and VS Code with Stata. Refer back to it any time during the semester if you need to reinstall or fix something.
+This section is a quick reference that summarizes **Lab 0: Technical Setup**. Lab 0's README (in your own `ss368-lab-00-setup-<your-username>` repository) has the full walkthrough. Come back here any time during the semester if you need to reinstall or fix something on a new or rebuilt computer.
 
 ### 2A. Prerequisites
 
-1. VS Code installed
-2. A GitHub account
+Complete the **Software Install** page on Canvas: Stata, VS Code, and a GitHub account.
 
 ### 2B. Install and Configure Git
 
@@ -48,47 +47,33 @@ This section is a standalone reference for setting up your coding environment �
    git config --global user.name "Your Name"
    git config --global user.email "your-github-email@example.com"
    ```
-3. The first time you clone a repo or push changes, VS Code will open a browser window asking you to sign in to GitHub. Sign in once there — VS Code remembers you after that.
+3. The first time you clone a repo or push changes, VS Code will open a browser window asking you to sign in to GitHub. Sign in once there; VS Code remembers you after that.
 
 ### 2C. VS Code Extensions
 
 In the Extensions sidebar icon, install:
 
-1. **Stata Enhanced** — syntax highlighting for Stata code
-2. **Markdown Preview Enhanced** — lets you preview `.md` files (like this one) as rendered/PDF output
-3. **vscode-pdf** (by tomoki1207) — opens `.pdf` files directly in a VS Code tab
+1. **Stata Enhanced**: syntax highlighting for Stata code
+2. **Markdown Preview Enhanced**: lets you preview `.md` files (like this one) as rendered/PDF output
+3. **vscode-pdf** (by tomoki1207): opens `.pdf` files directly in a VS Code tab
 
 ### 2D. Stata Hotkeys in VS Code
 
-This sets up keyboard shortcuts that send Stata code from a `.do` file in VS Code directly to an open Stata window. This step is **required**, not optional — you need these hotkeys to run Stata code from VS Code for the rest of the semester.
+These keyboard shortcuts send Stata code from a `.do` file in VS Code to an open Stata window. They are **required**: you use them to run Stata code from VS Code all semester. The files are in this repository at [`docs/runstata_vscode`](docs/runstata_vscode) (the same files as Lab 0's `runstata_vscode` folder).
 
-The files you need are in this repository, at [`docs/runstata_vscode`](docs/runstata_vscode).
-
-1. Copy the `docs/runstata_vscode` folder from this repository to `C:\`. To find your `C` drive, open File Explorer > navigate to `This PC` and double-click on `Windows (C:)`. 
-2. In VS Code, open a new PowerShell terminal (top ribbon > Terminal > New Terminal) and run (paste + enter):
+1. Copy the `runstata_vscode` folder to `C:\` (File Explorer > `This PC` > `Windows (C:)`).
+2. In VS Code, open a PowerShell terminal (Terminal > New Terminal) and run:
    ```powershell
    cd "C:\runstata_vscode"; .\startup.ps1
    ```
-3. If you get an execution-policy error, run this once, then retry the command above:
-   ```powershell
-   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-   ```
-   This may prompt a Y/N confirmation — type `Y` and press Enter.
-   - If that command itself errors out (e.g., a locked-down/managed device), use this fallback instead:
-     ```powershell
-     cd "C:\runstata_vscode"; powershell -ExecutionPolicy Bypass -File .\startup.ps1
-     ```
-4. `startup.ps1` installs a shortcut that relaunches the hotkeys at every login (a few minutes' delay is normal), so you only need to do this once per computer.
-5. Read the last line the script prints — it tells you whether the hotkeys actually stayed running:
-   - **Green** — `Installed to ... Hotkeys are live.` You're done.
-   - **Red** — `... is NOT running.` Antivirus/SmartScreen killed the hotkey program right after it launched (common on managed/school laptops). Fix it like this:
-     1. Open **Windows Security** > **Virus & threat protection** > **Protection history**.
-     2. Look for an entry mentioning `runstata_vscode_hotkeys.exe` (it may say blocked, quarantined, or removed).
-     3. Click that entry and choose **Allow on device** (or **Restore**) if given the option.
-     4. Re-run the command from step 2 above.
-     5. If no matching entry appears in Protection history, or the block comes back after you allow it, the machine may be locked down by IT policy. [Email me](mailto:michael.baker@westpoint.edu) with a screenshot of the terminal output and, if you found one, the Protection history entry.
+   - Execution-policy error: run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` (type `Y` if prompted), then retry.
+   - If that also fails (e.g., a managed device): `cd "C:\runstata_vscode"; powershell -ExecutionPolicy Bypass -File .\startup.ps1`
+3. `startup.ps1` adds a Startup shortcut, so you only do this once per computer (a few minutes' delay after login is normal).
+4. Read the last line the script prints:
+   - **Green** (`Hotkeys are live.`): you're done.
+   - **Red** (`... is NOT running.`): antivirus or SmartScreen closed the hotkey program. Open **Windows Security** > **Virus & threat protection** > **Protection history**, find the entry for `runstata_vscode_hotkeys.exe`, choose **Allow on device** (or **Restore**), and re-run step 2. If there is no entry, or the block comes back, [email me](mailto:michael.baker@westpoint.edu) with a screenshot of the terminal output.
 
-**Using the hotkeys:** with Stata open and a `.do` file focused in VS Code —
+**Using the hotkeys:** with Stata open and a `.do` file focused in VS Code:
 
 | Keys | Action |
 |------|--------|
@@ -96,3 +81,11 @@ The files you need are in this repository, at [`docs/runstata_vscode`](docs/runs
 | `Ctrl+Shift+D` / `+R` / `+I` | same, for the **whole file** |
 
 With nothing selected, `Ctrl+D` runs the current line. Hotkeys are only active while VS Code is the focused window, and they overwrite VS Code's default keyboard bindings.
+
+### 2E. Working on an Assignment
+
+1. **Clone:** Command Palette (Ctrl+Shift+P) > `Git: Clone` > `Clone from GitHub`, then pick **your own** repo (`ss368-<assignment>-<your-username>`), not the shared template. Save it in a course folder on your hard drive (e.g., `Documents\ss368`), **never** in OneDrive or another cloud-synced folder. Choose **Open**, and **Trust** the folder if asked.
+2. **Code:** in every do-file, write a plain-English description under each `* COMMENT` line, your Stata code under each `* CODE` line, and written answers inside the `/* ANSWER: */` blocks.
+3. **AI:** follow `AI_POLICY.md` and `AGENTS.md`, which are in every assignment repo. If you use AI for Stata, save the exported session in `docs/ai_logs/` and list the file name in the do-file's `AI LOG`. Git and GitHub help needs no log.
+4. **Commit and push:** save (Ctrl+S), open Source Control (Ctrl+Shift+G), stage your changes (`+`), write a commit message, **Commit**, then **Sync Changes** to push. Committing alone does not submit anything.
+5. **Check:** on GitHub, a green ✓ next to your latest commit means the automatic checks passed; a red ✗ means something is missing (click it, or open the latest **Release**, to see why). I grade the most recent commit pushed by the due date.
