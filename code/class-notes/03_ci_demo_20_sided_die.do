@@ -15,7 +15,7 @@ qui cap restore
 
 * DIRECTORY SETUP - file paths for log and output files 
 * main directory
-global main "C:\Users\michael.baker\Documents\ss368\ss368-fall2026\classroom-materials"
+global main "C:\Users\michael.baker\Documents\ss368\ss368-spring2027\classroom-materials"
 cd "${main}"
 
 global output  "${main}/output"

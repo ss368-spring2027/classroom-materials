@@ -14,7 +14,7 @@ qui cap restore
 
 * DIRECTORY SETUP - file paths for log and output files 
 * main directory
-global main "C:\Users\michael.baker\Documents\ss368\ss368-fall2026\classroom-materials"
+global main "C:\Users\michael.baker\Documents\ss368\ss368-spring2027\classroom-materials"
 cd "${main}"
 
 global output  "${main}/output"
@@ -103,7 +103,7 @@ graph export "./output/F_pdf.svg", width(1600) fontface("Times New Roman") repla
 *----------------------------------
 
 * EXAMPLE 1
-use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_datasets/MLB1.DTA", clear
+use "https://raw.githubusercontent.com/ss368-spring2027/classroom-materials/main/data/jw_datasets/MLB1.DTA", clear
 
 *** MANUAL CALCULATION
 * unrestricted model 
@@ -131,7 +131,7 @@ test bavg hrunsyr rbisyr
 di "p-value: `r(p)'"
 
 * EXAMPLE 2
-use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_datasets/WAGE2.DTA", clear
+use "https://raw.githubusercontent.com/ss368-spring2027/classroom-materials/main/data/jw_datasets/WAGE2.DTA", clear
 
 * there are some missing values - need to ensure the same sample between regressions
 foreach var in lwage educ IQ exper tenure age married black sibs brthord meduc {

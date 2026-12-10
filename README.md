@@ -3,7 +3,7 @@ This GitHub repository holds code and data unrelated to specific assignments. Se
 ## 1. Contents
 
 ```text
-ss368-fall-2026/classroom-materials
+ss368-spring2027/classroom-materials
 ├── README.md
 ├── docs/
 │   └── runstata_vscode/             Stata hotkey files for VS Code — see 2D. Stata Hotkeys in VS Code

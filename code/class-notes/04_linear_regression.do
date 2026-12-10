@@ -14,7 +14,7 @@ qui cap restore
 
 * DIRECTORY SETUP - file paths for log and output files 
 * main directory
-global main "C:\Users\michael.baker\Documents\ss368\ss368-fall2026\classroom-materials"
+global main "C:\Users\michael.baker\Documents\ss368\ss368-spring2027\classroom-materials"
 cd "${main}"
 
 global output  "${main}/output"
@@ -27,7 +27,7 @@ log using "${logs}/linear_regression.log", text replace name(linear_regression)
 * MANUALLY CALCULATE COEFFICIENT ESTIMATES - EXAMPLE NO. 1
 *--------------------------------------
 
-use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_datasets/WAGE1.DTA", clear
+use "https://raw.githubusercontent.com/ss368-spring2027/classroom-materials/main/data/jw_datasets/WAGE1.DTA", clear
 
 * calc. covariance 
 corr educ wage, cov
@@ -121,7 +121,7 @@ qui graph export "${output}/figures/scatter_wage_educ_reg_line.svg", width(1600)
 * MANUALLY CALCULATE COEFFICIENT ESTIMATES - EXAMPLE NO. 2
 *--------------------------------------
 
-use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_datasets/charity.dta", clear
+use "https://raw.githubusercontent.com/ss368-spring2027/classroom-materials/main/data/jw_datasets/charity.dta", clear
 
 * calc. covariance 
 corr mailsyear gift, cov

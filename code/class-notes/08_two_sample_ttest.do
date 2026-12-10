@@ -14,7 +14,7 @@ qui cap restore
 
 * DIRECTORY SETUP - file paths for log and output files 
 * main directory
-global main "C:\Users\michael.baker\Documents\ss368\ss368-fall2026\classroom-materials"
+global main "C:\Users\michael.baker\Documents\ss368\ss368-spring2027\classroom-materials"
 cd "${main}"
 
 global output  "${main}/output"
@@ -28,7 +28,7 @@ log using "${logs}/two_sample_ttest.log", text replace name(two_sample_ttest)
 *--------------------------------------------------
 * ref: p. 409-410 in Casella and Berger
 
-use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_datasets/SMOKE.DTA", clear 
+use "https://raw.githubusercontent.com/ss368-spring2027/classroom-materials/main/data/jw_datasets/SMOKE.DTA", clear 
 
 *-----------------------------
 * NOT ASSUMING EQUAL VARIANCE

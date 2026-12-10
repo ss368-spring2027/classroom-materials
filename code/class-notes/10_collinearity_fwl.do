@@ -14,7 +14,7 @@ qui cap restore
 
 * DIRECTORY SETUP - file paths for log and output files 
 * main directory
-global main "C:\Users\michael.baker\Documents\ss368\ss368-fall2026\classroom-materials"
+global main "C:\Users\michael.baker\Documents\ss368\ss368-spring2027\classroom-materials"
 cd "${main}"
 
 global output  "${main}/output"
@@ -28,7 +28,7 @@ log using "${logs}/collinearity_fwl.log", text replace name(collinearity_fwl)
 *----------------------------------
 * goal: see how Stata deals with instances of perfect collinearity 
 
-use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_datasets/WAGE1.DTA", clear
+use "https://raw.githubusercontent.com/ss368-spring2027/classroom-materials/main/data/jw_datasets/WAGE1.DTA", clear
 
 * create a male indicator, a female indicator is already in the data
 gen male = !female 
@@ -78,7 +78,7 @@ reg lwage exper i.female#c.exper
 *----------------------------------
 * goal: see the frisch-waugh-lovell theorem in action
 
-use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_datasets/WAGE1.DTA", clear
+use "https://raw.githubusercontent.com/ss368-spring2027/classroom-materials/main/data/jw_datasets/WAGE1.DTA", clear
 
 * suppose we are interested in understanding the effect of education on the wage, holding experience and job tenure constant 
 

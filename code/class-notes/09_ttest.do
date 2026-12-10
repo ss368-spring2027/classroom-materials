@@ -14,7 +14,7 @@ qui cap restore
 
 * DIRECTORY SETUP - file paths for log and output files 
 * main directory
-global main "C:\Users\michael.baker\Documents\ss368\ss368-fall2026\classroom-materials"
+global main "C:\Users\michael.baker\Documents\ss368\ss368-spring2027\classroom-materials"
 cd "${main}"
 
 global output  "${main}/output"
@@ -27,7 +27,7 @@ log using "${logs}/ttest.log", text replace name(ttest)
 * IMPORT DATA AND ESTIMATE OLS COEFF AND SE
 *--------------------------------------
 
-use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_datasets/WAGE2.DTA", clear
+use "https://raw.githubusercontent.com/ss368-spring2027/classroom-materials/main/data/jw_datasets/WAGE2.DTA", clear
 
 reg lwage exper 
 
@@ -181,7 +181,7 @@ graph export "output/simple_ttest_pdf_shaded.svg", width(1600) fontface("Times N
 *--------------------------------------
 
 * relationship between mother's education and birth weight 
-use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_datasets/BWGHT.DTA", clear
+use "https://raw.githubusercontent.com/ss368-spring2027/classroom-materials/main/data/jw_datasets/BWGHT.DTA", clear
 
 reg bwght cigprice
 

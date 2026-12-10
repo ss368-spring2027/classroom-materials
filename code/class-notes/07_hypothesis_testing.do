@@ -14,7 +14,7 @@ qui cap restore
 
 * DIRECTORY SETUP - file paths for log and output files 
 * main directory
-global main "C:\Users\michael.baker\Documents\ss368\ss368-fall2026\classroom-materials"
+global main "C:\Users\michael.baker\Documents\ss368\ss368-spring2027\classroom-materials"
 cd "${main}"
 
 global output  "${main}/output"
@@ -27,7 +27,7 @@ log using "${logs}/hypothesis_testing.log", text replace name(hypothesis_testing
 * SIMPLE HYPOTHESIS TESTING - MEANS
 *------------------------------------------
 
-use "https://raw.githubusercontent.com/ss368-fall-2026/classroom-materials/main/data/jw_datasets/GPA1.DTA", clear 
+use "https://raw.githubusercontent.com/ss368-spring2027/classroom-materials/main/data/jw_datasets/GPA1.DTA", clear 
 
 sum colGPA
 local ybar = `r(mean)'
