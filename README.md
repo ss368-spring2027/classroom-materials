@@ -84,7 +84,7 @@ With nothing selected, `Ctrl+D` runs the current line. Hotkeys are only active w
 
 ### 2E. Working on an Assignment
 
-1. **Clone:** Command Palette (Ctrl+Shift+P) > `Git: Clone` > `Clone from GitHub`, then pick **your own** repo (`ss368-<assignment>-<your-username>`), not the shared template. Save it in a course folder on your hard drive (e.g., `Documents\ss368`), **never** in OneDrive or another cloud-synced folder. Choose **Open**, and **Trust** the folder if asked.
+1. **Clone:** Command Palette (Ctrl+Shift+P) > `Git: Clone` > `Clone from GitHub`, then pick **your own** repo (`ss368-<assignment>-<your-username>`), not the shared template. Save it in your `ss368` course folder from Lab 0 (`C:\Users\<your-username>\ss368`, pinned to Quick access), **never** in OneDrive or another cloud-synced folder. Keep every SS368 assignment there. Choose **Open**, and **Trust** the folder if asked.
 2. **Code:** in every do-file, write a plain-English description under each `* COMMENT` line, your Stata code under each `* CODE` line, and written answers inside the `/* ANSWER: */` blocks.
 3. **AI:** follow `AI_POLICY.md` and `AGENTS.md`, which are in every assignment repo. If you use AI for Stata, save the exported session in `docs/ai_logs/` and list the file name in the do-file's `AI LOG`. Git and GitHub help needs no log.
 4. **Commit and push:** save (Ctrl+S), open Source Control (Ctrl+Shift+G), stage your changes (`+`), write a commit message, **Commit**, then **Sync Changes** to push. Committing alone does not submit anything.
